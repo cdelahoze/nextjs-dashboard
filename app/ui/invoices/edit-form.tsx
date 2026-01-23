@@ -1,5 +1,3 @@
-'use client';
-
 import { CustomerField, InvoiceForm } from '@/app/lib/definitions';
 import {
   CheckIcon,
@@ -13,12 +11,14 @@ import { Button } from '@/app/ui/button';
 export default function EditInvoiceForm({
   invoice,
   customers,
+  action,
 }: {
   invoice: InvoiceForm;
   customers: CustomerField[];
+  action?: (formData: FormData) => Promise<any>;
 }) {
   return (
-    <form>
+    <form action={action}>
       <div className="rounded-md bg-gray-50 p-4 md:p-6">
         {/* Customer Name */}
         <div className="mb-4">

@@ -1,21 +1,27 @@
 
+// Forzar renderizado dinámico para el dashboard
+export const dynamic = 'force-dynamic';
 
-import { fetchRevenue, fetchLatestInvoices, fetchCardData } from '@/app/lib/data';
-import RevenueChart from '@/app/ui/dashboard/revenue-chart';
-import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
+
+import { fetchCardData } from '@/app/lib/data';
 import { Card } from '@/app/ui/dashboard/cards';
 import { lusitana } from '@/app/ui/fonts';
+import { Suspense } from 'react';
+import RevenueChartAsync from '@/app/ui/dashboard/revenue-chart-async';
+import RevenueChartSkeleton from '@/app/ui/dashboard/revenue-chart-skeleton';
+import LatestInvoicesAsync from '@/app/ui/dashboard/latest-invoices-async';
+import LatestInvoicesSkeleton from '@/app/ui/dashboard/latest-invoices-skeleton';
+import CardSkeleton from '@/app/ui/dashboard/card-skeleton';
 
 
 export default async function Page() {
-  const revenue = await fetchRevenue();
-  const latestInvoices = await fetchLatestInvoices();
+  const cardData = await fetchCardData();
   const {
     numberOfInvoices,
     numberOfCustomers,
     totalPaidInvoices,
     totalPendingInvoices,
-  } = await fetchCardData();
+  } = cardData;
 
   return (
     <main>
@@ -23,14 +29,26 @@ export default async function Page() {
         Dashboard
       </h1>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <Card title="Collected" value={totalPaidInvoices} type="collected" />
-        <Card title="Pending" value={totalPendingInvoices} type="pending" />
-        <Card title="Total Invoices" value={numberOfInvoices} type="invoices" />
-        <Card title="Total Customers" value={numberOfCustomers} type="customers" />
+        <Suspense fallback={<CardSkeleton />}>
+          <Card title="Collected" value={totalPaidInvoices} type="collected" />
+        </Suspense>
+        <Suspense fallback={<CardSkeleton />}>
+          <Card title="Pending" value={totalPendingInvoices} type="pending" />
+        </Suspense>
+        <Suspense fallback={<CardSkeleton />}>
+          <Card title="Total Invoices" value={numberOfInvoices} type="invoices" />
+        </Suspense>
+        <Suspense fallback={<CardSkeleton />}>
+          <Card title="Total Customers" value={numberOfCustomers} type="customers" />
+        </Suspense>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8">
-        <RevenueChart revenue={revenue} />
-        <LatestInvoices latestInvoices={latestInvoices} />
+        <Suspense fallback={<RevenueChartSkeleton />}>
+          <RevenueChartAsync />
+        </Suspense>
+        <Suspense fallback={<LatestInvoicesSkeleton />}>
+          <LatestInvoicesAsync />
+        </Suspense>
       </div>
     </main>
   );
