@@ -4,6 +4,7 @@
     "build": "next build",
     "dev": "next dev --turbopack",
     "start": "next start",
+    "vercel-build": "pnpm approve-builds || true && pnpm run build",
     "lint": "eslint ."
   },
   "dependencies": {
