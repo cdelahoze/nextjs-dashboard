@@ -9,7 +9,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 export default function Pagination({ totalPages }: { totalPages: number }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentPage = Number(searchParams.get('page')) || 1;
+  const currentPage = Number(searchParams?.get('page') ?? '1') || 1;
 
   if (!totalPages || totalPages <= 1) return null;
 
@@ -17,7 +17,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
 
   const createPageURL = (pageNumber: number | string) => {
     if (pageNumber === '...') return '#';
-    const params = new URLSearchParams(searchParams as any);
+    const params = new URLSearchParams(searchParams?.toString() ?? '');
     params.set('page', pageNumber.toString());
     return `${pathname}?${params.toString()}`;
   };
