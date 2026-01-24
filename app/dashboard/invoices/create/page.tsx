@@ -1,5 +1,4 @@
 import Form from '@/app/ui/invoices/create-form';
-import { createInvoice } from '@/app/lib/actions';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import { fetchCustomers } from '@/app/lib/data';
  
@@ -18,13 +17,7 @@ export default async function Page() {
           },
         ]}
       />
-      <Form
-        customers={customers}
-        action={async function action(formData: FormData) {
-          'use server';
-          await createInvoice({}, formData);
-        }}
-      />
+      <Form customers={customers} />
     </main>
   );
 }

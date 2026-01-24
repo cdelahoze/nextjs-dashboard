@@ -22,11 +22,7 @@ const FormSchema = z.object({
 });
 
 export type State = {
-  errors?: {
-    customerId?: string[];
-    amount?: string[];
-    status?: string[];
-  };
+  errors?: Record<string, string[]>;
   message?: string | null;
 };
 
@@ -35,11 +31,8 @@ const UpdateInvoice = FormSchema.omit({ id: true, date: true });
 
 export async function createInvoice(prevState: State, formData: FormData) {
   // Validate form fields using Zod
-  const validatedFields = CreateInvoice.safeParse({
-    customerId: formData.get('customerId'),
-    amount: formData.get('amount'),
-    status: formData.get('status'),
-  });
+  const parsed = Object.fromEntries(formData.entries());
+  const validatedFields = CreateInvoice.safeParse(parsed);
 
   // If form validation fails, return errors early. Otherwise, continue.
   if (!validatedFields.success) {
@@ -78,11 +71,8 @@ export async function updateInvoice(
   formData: FormData,
 ) {
   // Validate form fields using Zod
-  const validatedFields = UpdateInvoice.safeParse({
-    customerId: formData.get('customerId'),
-    amount: formData.get('amount'),
-    status: formData.get('status'),
-  });
+  const parsed = Object.fromEntries(formData.entries());
+  const validatedFields = UpdateInvoice.safeParse(parsed);
 
   // If form validation fails, return errors early. Otherwise, continue.
   if (!validatedFields.success) {
