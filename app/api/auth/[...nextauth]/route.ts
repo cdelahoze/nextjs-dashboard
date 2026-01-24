@@ -1,32 +1,6 @@
-import NextAuth from 'next-auth';
-import Credentials from 'next-auth/providers/credentials';
+import * as authRoute from '../route';
 
-const handler = NextAuth({
-	providers: [
-		Credentials({
-			name: 'Credentials',
-			credentials: {
-				email: { label: 'Correo electrónico', type: 'text', placeholder: 'user@nextmail.com' },
-				password: { label: 'Contraseña', type: 'password' },
-			},
-			async authorize(credentials) {
-				if (
-					credentials?.email === 'user@nextmail.com' &&
-					credentials?.password === '123456'
-				) {
-					return { id: '1', name: 'Usuario Next', email: 'user@nextmail.com' };
-				}
-				return null;
-			},
-		}),
-	],
-	session: {
-		strategy: 'jwt',
-	},
-	pages: {
-		signIn: '/login',
-	},
-});
-
-export { handler as GET, handler as POST };
-
+// Re-export the handlers so the catch-all route `/api/auth/[...nextauth]`
+// delegates to the existing `app/api/auth/route.ts` implementation.
+export const GET = authRoute.GET;
+export const POST = authRoute.POST;

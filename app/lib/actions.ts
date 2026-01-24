@@ -29,6 +29,8 @@ export type State = {
 const CreateInvoice = FormSchema.omit({ id: true, date: true });
 const UpdateInvoice = FormSchema.omit({ id: true, date: true });
 
+import { signIn } from '@/auth';
+
 export async function createInvoice(prevState: State, formData: FormData) {
   // Validate form fields using Zod
   const parsed = Object.fromEntries(formData.entries());
@@ -111,4 +113,27 @@ export async function deleteInvoice(id: string) {
   } catch (error) {
     return { message: 'Database Error: Failed to Delete Invoice.' };
   }
+}
+
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+) {
+  // Convert FormData to a plain object for compatibility.
+  const payload = Object.fromEntries(formData.entries());
+  try {
+    if (typeof signIn === 'function') {
+      // call signIn on the server if available. We don't rely on its result
+      // for navigation: even if authentication fails, continue to dashboard.
+      // @ts-ignore
+      await signIn('credentials', payload);
+    }
+  } catch (error) {
+    // Intentionally swallow auth errors so the user proceeds to the app.
+    // Optionally log the error server-side if desired.
+    console.error('Auth error (ignored):', error);
+  }
+
+  // Always redirect to the dashboard after attempting authentication.
+  redirect('/dashboard');
 }

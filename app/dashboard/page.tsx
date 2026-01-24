@@ -12,6 +12,11 @@ import RevenueChartSkeleton from '@/app/ui/dashboard/revenue-chart-skeleton';
 import LatestInvoicesAsync from '@/app/ui/dashboard/latest-invoices-async';
 import LatestInvoicesSkeleton from '@/app/ui/dashboard/latest-invoices-skeleton';
 import CardSkeleton from '@/app/ui/dashboard/card-skeleton';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Dashboard',
+};
 
 
 export default async function Page() {
