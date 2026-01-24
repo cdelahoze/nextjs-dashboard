@@ -27,5 +27,8 @@ const handler = NextAuth({
 	},
 });
 
-export { handler as GET, handler as POST };
+// NextAuth's handler type may not match Next.js RouteHandlerConfig exactly
+// so cast to `any` to satisfy the app router typings for GET/POST exports.
+export const GET = handler as any;
+export const POST = handler as any;
 
